@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-security-evidence-platform"
+version = "1.0.0"
+description = "Local-first open-source web/API security evidence platform (working name)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = [
+  "fastapi==0.170.4",
+  "uvicorn==0.58.0",
+  "jinja2==3.1.6",
+  "sqlalchemy==2.1.10",
+  "alembic==1.20.1",
+  "pydantic==2.14.4",
+  "httpx==0.29.0",
+  "python-multipart==0.0.37",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "pip-audit==2.10.1"]
+
+[project.scripts]
+osep = "osep.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+osep = ["templates/*.html", "static/*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

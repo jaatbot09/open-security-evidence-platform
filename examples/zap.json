@@ -1,0 +1,4 @@
+{"@version": "2.15.0", "site": [{"@name": "http://127.0.0.1:8000", "alerts": [
+ {"pluginid": "10038", "name": "Demo ZAP alert", "riskcode": "2", "confidence": "2",
+  "desc": "Demonstration fixture", "solution": "Fix it", "cweid": "693",
+  "instances": [{"uri": "http://127.0.0.1:8000/", "evidence": "demo"}]}]}]}

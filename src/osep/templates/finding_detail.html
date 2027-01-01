@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ f.title }}</h1>
+<p>Severity: {{ f.severity }} · Confidence: {{ f.confidence }} · State: <strong>{{ f.state }}</strong>
+· Rule: {{ f.rule_id }} · CWE: {{ f.cwe }}</p>
+<p>{{ f.description }}</p>
+<p><strong>Remediation:</strong> {{ f.remediation }}</p>
+<h2>Observations</h2>
+{% if observations %}<ul>{% for o in observations %}
+<li>{{ o.summary }}{% if o.conflict %} <strong>(conflicting observation)</strong>{% endif %}<br>{{ o.detail }}</li>
+{% endfor %}</ul>{% else %}<p>None.</p>{% endif %}
+<h2>Evidence history</h2>
+{% if evidence %}<ul>{% for e in evidence %}
+<li><strong>{{ e.title }}</strong> ({{ e.kind }})<pre>{{ e.content }}</pre>
+{% if e.artefact_sha256 %}Artefact SHA-256 <code>{{ e.artefact_sha256 }}</code>{% endif %}</li>
+{% endfor %}</ul>{% else %}<p>None.</p>{% endif %}
+<h2>Verification results</h2>
+{% if verifications %}<ul>{% for v in verifications %}
+<li>{{ v.outcome }} via {{ v.method }} by {{ v.actor }} — {{ v.reason }}</li>{% endfor %}</ul>
+{% else %}<p>Not verified yet. Imported claims remain Unverified until verified.</p>{% endif %}
+<h2>Verify manually</h2>
+<form method="post" action="/findings/{{ f.id }}/verify">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label>Outcome <select name="outcome"><option>confirmed</option><option>rejected</option>
+<option>inconclusive</option></select></label>
+<label>Reason <textarea name="reason" required></textarea></label>
+<label>Evidence <textarea name="evidence_text"></textarea></label>
+<button type="submit">Record verification</button></form>
+<h2>Retest</h2>
+<form method="post" action="/findings/{{ f.id }}/retest">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<button type="submit">Retest against authorised scope</button></form>
+{% endblock %}

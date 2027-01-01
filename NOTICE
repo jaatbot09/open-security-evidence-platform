@@ -1,0 +1,11 @@
+Open Security Evidence Platform (working name; final name to be decided)
+Copyright holder: to be decided by the project owner. No copyright holder
+is asserted in this notice yet.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE), subject to
+the owner finalising the licence and copyright holder before publication.
+
+Third-party dependencies retain their own licences; see
+docs/LICENCE_AUDIT.md. No third-party code is copied into this codebase.
+External tools (ZAP, Nuclei) are not bundled and are not executed in V1;
+only their report formats can be imported.

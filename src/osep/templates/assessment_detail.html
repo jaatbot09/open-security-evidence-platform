@@ -1,0 +1,71 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ a.name }}</h1>
+<p>Status: {{ a.status }} · Execution started: {{ a.execution_started_at or "not yet" }}</p>
+<p>{{ a.description }}</p>
+<p><strong>Authorisation:</strong> {{ a.authorisation }}</p>
+<h2>Scope{% if scope %} v{{ scope.version }}{% endif %}</h2>
+{% if scope %}<ul>{% for t in scope.targets %}<li>{{ t }}</li>{% endfor %}</ul>
+<p>Allow private/loopback: {{ scope.allow_private }} · Max requests: {{ scope.max_requests }} ·
+Concurrency: {{ scope.max_concurrency }} · Excluded: {{ scope.excluded_paths | join(', ') or "none" }}</p>{% endif %}
+<form method="post" action="/assessments/{{ a.id }}/scope">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label>Amend scope targets (one per line; after execution starts this needs approval)
+<textarea name="targets" required>{% if scope %}{{ scope.targets | join('\n') }}{% endif %}</textarea></label>
+<label>Reason <input name="reason"></label>
+<button type="submit">Amend scope</button></form>
+
+<h2>Run bounded assessment</h2>
+<form method="post" action="/assessments/{{ a.id }}/plan">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<button type="submit">Create plan (queues approval-required checks)</button></form>
+<form method="post" action="/assessments/{{ a.id }}/run">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label><input type="checkbox" name="use_ai" value="1"> Use AI hypothesis suggestions if configured (provider: {{ ai_provider }})</label>
+<button type="submit">Run bounded checks</button></form>
+
+<h2>Import scanner report</h2>
+<form method="post" action="/assessments/{{ a.id }}/import" enctype="multipart/form-data">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label>Report file (.json, .jsonl, .sarif, .csv; ZAP JSON / Nuclei JSONL detected)
+<input type="file" name="file" required></label>
+<label>Format override <select name="format">
+<option value="">auto-detect</option><option>json</option><option>jsonl</option>
+<option>sarif</option><option>csv</option><option>zap</option><option>nuclei</option></select></label>
+<button type="submit">Import (claims start Unverified)</button></form>
+{% if imports %}<h3>Imported reports</h3><ul>{% for i in imports %}
+<li>{{ i.filename }} — {{ i.format }}, {{ i.tool }} {{ i.tool_version }}, {{ i.record_count }} records,
+SHA-256 <code>{{ i.artefact_sha256 }}</code></li>{% endfor %}</ul>{% endif %}
+
+<h2>Manual evidence</h2>
+<form method="post" action="/assessments/{{ a.id }}/manual">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label>Title <input name="title" required></label>
+<label>Asset URL <input name="asset_url"></label>
+<label>Severity <select name="severity"><option>unknown</option><option>info</option><option>low</option>
+<option>medium</option><option>high</option><option>critical</option></select></label>
+<label>Evidence <textarea name="content" required></textarea></label>
+<button type="submit">Add manual evidence (Unverified)</button></form>
+
+<h2>Assets</h2>
+{% if assets %}<ul>{% for x in assets %}<li>{{ x.url }} ({{ x.kind }})</li>{% endfor %}</ul>
+{% else %}<p>No assets yet.</p>{% endif %}
+
+<h2>Findings</h2>
+{% if findings %}<table><tr><th>Title</th><th>Severity</th><th>Confidence</th><th>State</th></tr>
+{% for f in findings %}<tr><td><a href="/findings/{{ f.id }}">{{ f.title }}</a></td>
+<td>{{ f.severity }}</td><td>{{ f.confidence }}</td><td>{{ f.state }}</td></tr>{% endfor %}</table>
+{% else %}<p>No findings yet. Import a report or run bounded checks.</p>{% endif %}
+
+<h2>Coverage</h2>
+<p>Tested {{ coverage_summary.tested }} · Skipped {{ coverage_summary.skipped }} ·
+Blocked {{ coverage_summary.blocked }} · Untested {{ coverage_summary.untested }}.
+Untested is not proven secure.</p>
+{% if coverage %}<table><tr><th>Area</th><th>Status</th><th>Detail</th></tr>
+{% for c in coverage %}<tr><td>{{ c.area }}</td><td>{{ c.status }}</td><td>{{ c.detail }}</td></tr>{% endfor %}
+</table>{% endif %}
+
+<h2>Export report</h2>
+<p><a href="/assessments/{{ a.id }}/report.html">HTML report</a> ·
+<a href="/assessments/{{ a.id }}/report.json">JSON report</a> ·
+<a href="/assessments/{{ a.id }}/findings.csv">Findings CSV</a></p>
+{% endblock %}

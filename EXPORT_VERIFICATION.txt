@@ -1,0 +1,171 @@
+Open Security Evidence Platform - Source Export Verification
+================================================================
+Archive: open-security-evidence-platform-source.zip
+Archive size: 112224 bytes (109.6 KiB)
+Archive SHA-256: c2abc93a67e7c2dc1878a825e5ddab1c161e3f301428e188613b2c946a5e95a9
+Files in archive: 66 (incl. SHA256SUMS.txt)
+ZIP integrity: testzip() CRC check passed; file list verified complete;
+excluded .venv/, caches, __pycache__/, *.pyc, databases, .env*, the archive itself.
+Secret-pattern scan (private keys, common API-key formats): none found.
+
+Test command (run before export, exact):
+  .venv/bin/python -m pytest -q
+Test exit code: 0
+Unedited test output:
+----------------------------------------------------------------
+......................................                                   [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/hatch/workspace/open-security-evidence-platform/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_foundation.py::test_migrations_from_empty_db
+tests/test_web_cli_ai_reports.py::test_cli_end_to_end
+  /home/hatch/workspace/open-security-evidence-platform/.venv/lib/python3.12/site-packages/alembic/config.py:604: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.
+    util.warn_deprecated(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+38 passed, 3 warnings in 8.32s
+----------------------------------------------------------------
+
+Archive file list:
+  open-security-evidence-platform/.gitignore
+  open-security-evidence-platform/AGENT_EVALUATION.md
+  open-security-evidence-platform/ARCHITECTURE.md
+  open-security-evidence-platform/CHANGELOG.md
+  open-security-evidence-platform/CODE_OF_CONDUCT.md
+  open-security-evidence-platform/CONTRIBUTING.md
+  open-security-evidence-platform/DECISIONS.md
+  open-security-evidence-platform/LICENSE
+  open-security-evidence-platform/NOTICE
+  open-security-evidence-platform/PROJECT_STATUS.md
+  open-security-evidence-platform/README.md
+  open-security-evidence-platform/ROADMAP.md
+  open-security-evidence-platform/SECURITY.md
+  open-security-evidence-platform/THREAT_MODEL.md
+  open-security-evidence-platform/alembic.ini
+  open-security-evidence-platform/docs/ACCEPTANCE.md
+  open-security-evidence-platform/docs/CLI.md
+  open-security-evidence-platform/docs/COMPETITOR_ANALYSIS.md
+  open-security-evidence-platform/docs/CONFIGURATION.md
+  open-security-evidence-platform/docs/INSTALL.md
+  open-security-evidence-platform/docs/LICENCE_AUDIT.md
+  open-security-evidence-platform/docs/SECURITY_GUIDE.md
+  open-security-evidence-platform/docs/TROUBLESHOOTING.md
+  open-security-evidence-platform/examples/findings.csv
+  open-security-evidence-platform/examples/generic.json
+  open-security-evidence-platform/examples/nuclei.jsonl
+  open-security-evidence-platform/examples/sample.sarif
+  open-security-evidence-platform/examples/zap.json
+  open-security-evidence-platform/migrations/env.py
+  open-security-evidence-platform/migrations/script.py.mako
+  open-security-evidence-platform/migrations/versions/0001_initial.py
+  open-security-evidence-platform/pyproject.toml
+  open-security-evidence-platform/src/osep/__init__.py
+  open-security-evidence-platform/src/osep/ai.py
+  open-security-evidence-platform/src/osep/assess.py
+  open-security-evidence-platform/src/osep/audit.py
+  open-security-evidence-platform/src/osep/broker.py
+  open-security-evidence-platform/src/osep/cli.py
+  open-security-evidence-platform/src/osep/config.py
+  open-security-evidence-platform/src/osep/db.py
+  open-security-evidence-platform/src/osep/evidence_store.py
+  open-security-evidence-platform/src/osep/ingest.py
+  open-security-evidence-platform/src/osep/models.py
+  open-security-evidence-platform/src/osep/policy.py
+  open-security-evidence-platform/src/osep/reports.py
+  open-security-evidence-platform/src/osep/scope.py
+  open-security-evidence-platform/src/osep/security.py
+  open-security-evidence-platform/src/osep/services.py
+  open-security-evidence-platform/src/osep/static/style.css
+  open-security-evidence-platform/src/osep/templates/approvals.html
+  open-security-evidence-platform/src/osep/templates/assessment_detail.html
+  open-security-evidence-platform/src/osep/templates/assessment_new.html
+  open-security-evidence-platform/src/osep/templates/assessments.html
+  open-security-evidence-platform/src/osep/templates/base.html
+  open-security-evidence-platform/src/osep/templates/dashboard.html
+  open-security-evidence-platform/src/osep/templates/finding_detail.html
+  open-security-evidence-platform/src/osep/templates/findings.html
+  open-security-evidence-platform/src/osep/templates/settings.html
+  open-security-evidence-platform/src/osep/web.py
+  open-security-evidence-platform/tests/conftest.py
+  open-security-evidence-platform/tests/test_engine.py
+  open-security-evidence-platform/tests/test_foundation.py
+  open-security-evidence-platform/tests/test_ingest.py
+  open-security-evidence-platform/tests/test_policy_broker.py
+  open-security-evidence-platform/tests/test_web_cli_ai_reports.py
+  open-security-evidence-platform/SHA256SUMS.txt
+
+SHA-256 checksums of contents (also in SHA256SUMS.txt inside the archive):
+dbeda89c6645e68eb7c1ece225c00937d731b069b731c7a8cd0a5f1c89a121d6  .gitignore
+adf6342eb978a6e9009cc92e2aab1c34cbc35a6e25eec23c0d0f12f665142d7f  AGENT_EVALUATION.md
+51e64e87b956e19edc24e9d84c1f0e84b0c6030cd3f41b06b849dace9b22a0bf  ARCHITECTURE.md
+02e0835ed0fd2e47c1a55c23c6dd6c875c5f42ced27177068d217681333faf02  CHANGELOG.md
+93688eea60d90caaac20e57375f243fa58c12e6eb13965dcfb31355040d07e2a  CODE_OF_CONDUCT.md
+eccd85efbfb1865644a48462c59c7b7d59649e0f61293d058f3e0e7f35f80a67  CONTRIBUTING.md
+7da771f1585319624ce80c0bb3f6914550479de2b178da68951391cf7314844e  DECISIONS.md
+cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSE
+2cfd99d047c61efd86132667323ef4e6ab458c9b720be367e05dda5ac6ce4acc  NOTICE
+c3d10ab6569c3d5f9147aad378df258c8f4a102019a09ad5f4cc2ea3c166ba65  PROJECT_STATUS.md
+49d550bca057476b40d5e1ac00acdf186a9b63516c2792b23bd3ae0b3822cf5c  README.md
+c9d08fc2c958d8037403ec9f75ba7f3ccb65103b1797b8b7091cbf4015b9922e  ROADMAP.md
+c9613b772d0ce79d2db6dd0afb63db7eaccc8646ce69ca9e223b3afea097d031  SECURITY.md
+8519f8689a48a025b37518512ff5f33a7cfb4bd13aebb533581f3dc86ab79a32  THREAT_MODEL.md
+c266e3f27893cdf346bea01fdca0a03adbd56d15cc0ee294dda1a8a1682541ec  alembic.ini
+5eac5d4ec0cc549919d0ce3ab999994f254750ed7fcc7d790d840cf1b631f887  docs/ACCEPTANCE.md
+299bd4bd43477e47aee18de856e9053af9862d067e3eb018415dcdcb77dfa066  docs/CLI.md
+271688a1f6c9d55292447f3cb251b78787bfefc21d54cb40d10cc4dda499f4ae  docs/COMPETITOR_ANALYSIS.md
+9d6c55c3e04224aa2d8213ce5315c34612903a18fd0a1a5f7650dfa61d4bed17  docs/CONFIGURATION.md
+2794794e84fb80445bd2fc0c2f30673c303a2e625318d901a554e4d809164a5a  docs/INSTALL.md
+11b1367a2058a2a93cfee68ac92bceec220a5e8f81357147fd5cadbc66e29cee  docs/LICENCE_AUDIT.md
+af3cb0f9403871887e2b2851d7a1e2b4b9598b4684f188a94c33171678973d12  docs/SECURITY_GUIDE.md
+1a409822f4fd58c0ab234035597a01fea1fe8b42b736ee0a7fded858129abb24  docs/TROUBLESHOOTING.md
+f51e7dad5257642e91a51458b58ad1ad7f9c9fddb855dd48c211dc9193450aaf  examples/findings.csv
+6f7ff687f632d7ad1016b07408340334390a34fe069ac85283499ba6cecfc954  examples/generic.json
+d5272f25bea12b245e41a50ac6a2f095c3aef281586bcc071269a688134be1b1  examples/nuclei.jsonl
+2299b526f7aab8c95ba3c4f7a56dcb5cc7737ce65f588eba4d94222e24fd0f2e  examples/sample.sarif
+57577167ce2e41173a3cda5d49dc3fa211fd577ef3df009e7de05e70ea6a70c1  examples/zap.json
+6a82ff15f9b8dc79659f7d20329c500b760b83b781e41ba9c1b1ccb0891b1902  migrations/env.py
+62c197d1d23afda60402309da2631e9ca0fd82c13f6ec54e86fe4969fd4ac3fd  migrations/script.py.mako
+6845212ca3cb59a1d14593eb88e2f51b53d12217dbd07bc2492fa80e2eed5a40  migrations/versions/0001_initial.py
+4f5165d2ab0552421d95b6359d39d1c0563e830660ad4c67b713130f236918dc  pyproject.toml
+0770756f3720af0bcea22fbcc538f3980f9c7dd50a3215472659408beb2820ca  src/osep/__init__.py
+8de0e743629ce276daaee93ab7b8040b0e2d905990268fdc659a3fbfe27a332e  src/osep/ai.py
+43d147fb85d5a1b015d03acbff2b705f1369399be9c71dfc340cb340d5141aa0  src/osep/assess.py
+ed5665f139704c589a9097ad1b12091165af64cb0936d3b10711d10d6f3150f0  src/osep/audit.py
+f5485274e2003422b07f42f95a5481664c09512e9c59e9ca61a10bb6fc354b41  src/osep/broker.py
+3c40c94933e8e816d968899f72a5c1a76d1b803dca49e8f1aa71c512229d504a  src/osep/cli.py
+5a02e7ebeba7b79803fd128954789c2f5b979c05952cce12c560aa8088553b37  src/osep/config.py
+ed2fa79e35fd1658765ef9338af771f695cab4aacca1767beafb9038c3da265c  src/osep/db.py
+762a14568ba71040fff9027dfd725166842d2b683d9738787ffd9cb15f93f1ad  src/osep/evidence_store.py
+3a7a733b5a4fd81cc3d98a899c867f01e5885c67d827e207948c43a40d20e720  src/osep/ingest.py
+bd92aa8614d7ca2afb0feb662bde6135784af5777021457ddfc4c35fb8673765  src/osep/models.py
+f817473695321f5b663fce771265afd499bafa2b725032707de446d944de0f57  src/osep/policy.py
+ff24a58e7371b9dab82a03537e057fa32017c6a96c37849e7c5142e2f248173f  src/osep/reports.py
+bc528b417f27568bd423b79560f04276273b8fc947fdf45ea491f228c57d87af  src/osep/scope.py
+2f0613409b5b01be0768b004764ff040f6058ad0d1413c14306936e495bf1a6b  src/osep/security.py
+87227ad1ace4e3ed90c217a6319e68adc18d9b1b7dcc951940f7c6ca5651488d  src/osep/services.py
+4db81fba8608921a78e6303a7ffcb6ec9cf33a3c4805d1b3b6575ba6e78063df  src/osep/static/style.css
+a0b4167335cc7c54aea272ea06ada3211c853d91e6ebd18aae85a7209f47db12  src/osep/templates/approvals.html
+8e551622e269733a9e8621618f188c3cd3da810c2128ff05a540d4f6f6f77d65  src/osep/templates/assessment_detail.html
+ff46acd3a591919d4b91bc75bc841ad7aee88ba0b887c09dd32b7fc3d5b4007c  src/osep/templates/assessment_new.html
+7c230934ef203521cb68020e91660df1e45beb4408be17b97fdbebd81385390d  src/osep/templates/assessments.html
+f166eeba879875711ddc0253e1a6be4e51d88d66e410efc3d788568a38480f5b  src/osep/templates/base.html
+27e921d76c256d00c02b66c7cca704b50f49992e28a5e622863cd28e26b467b6  src/osep/templates/dashboard.html
+0193abbf00621854dedf4746fe79629678fd4dc5916eb2aa0f123053489f5aa2  src/osep/templates/finding_detail.html
+324b33bdee7f7aa81e507c3b4e8d3bcc69900f88939313adb834e7a6814a2b8b  src/osep/templates/findings.html
+467953c0d7c1169fb08726e9c520f1a9b9af6ead785fc5d00fe61e4a7c9bf37a  src/osep/templates/settings.html
+e56a17f3333c97d881de4a03bf9e6dba1c5a3a3f1785601c9d8bf7aaef1d09a6  src/osep/web.py
+0e5ce40cc913aa70549cbf377b5b83ead2f50c9af9a23a7c7a6710ab556630c8  tests/conftest.py
+f2d88b9a39559048a39013f37f263230a3c1c19bf34b34ee9338502e3af64631  tests/test_engine.py
+d516bd5cad4c871259ac2c24de7f77e324b882bd15758ce55ad33675ef70447d  tests/test_foundation.py
+53ac337799d9905ffa1650234c0e2aeb8b58e5c40764cf419dd78be2b1147b26  tests/test_ingest.py
+89aad5b07a96922456bc0192790131f124eb6faa5f96275a5d845532fea59e76  tests/test_policy_broker.py
+9764b22bba069a4731e9cc594c7a819cd80e38148d2e209638176a6be9ccdc8a  tests/test_web_cli_ai_reports.py
+
+Reproduce from clean environment:
+  unzip open-security-evidence-platform-source.zip
+  cd open-security-evidence-platform
+  python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+  .venv/bin/osep init-db && .venv/bin/osep serve   # http://127.0.0.1:8765
+  .venv/bin/python -m pytest -q

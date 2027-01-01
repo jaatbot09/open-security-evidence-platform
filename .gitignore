@@ -1,0 +1,16 @@
+.venv/
+.venv-fresh/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+data/
+.fresh-data/
+.smoke-data/
+
+.env
+.env.*
+*.sqlite
+*.sqlite3
+.csrf_secret
+open-security-evidence-platform-source.zip

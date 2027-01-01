@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} — {{ product_name }}</title>
+<link rel="stylesheet" href="/static/style.css"></head><body>
+<header><a class="brand" href="/">{{ product_name }}</a>
+<nav aria-label="Main">
+<a href="/">Dashboard</a> <a href="/assessments">Assessments</a>
+<a href="/assessments/new">New assessment</a> <a href="/findings">Findings</a>
+<a href="/approvals">Approval queue</a> <a href="/settings">Settings</a>
+</nav></header><main>
+{% if message %}<p class="notice" role="status">{{ message }}</p>{% endif %}
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% block content %}{% endblock %}
+</main><footer><p>Local-first. Imported claims start Unverified. Absence of evidence is not proof of security.
+External scanner execution is disabled in V1 (report import only). AI provider: {{ ai_provider }}.</p></footer>
+</body></html>

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<h1>New assessment</h1>
+<form method="post" action="/assessments/new">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label>Name <input name="name" required maxlength="300"></label>
+<label>Description <textarea name="description"></textarea></label>
+<label>Authorisation declaration (required)
+<textarea name="authorisation" required placeholder="I am authorised to assess these targets because..."></textarea></label>
+<label>Scope targets (one base URL per line)
+<textarea name="targets" required placeholder="http://127.0.0.1:8000/"></textarea></label>
+<label>Excluded paths (one per line) <textarea name="excluded_paths"></textarea></label>
+<label><input type="checkbox" name="allow_private" value="1"> Allow private/loopback targets (local testing)</label>
+<label>Max requests <input name="max_requests" type="number" value="200" min="1" max="10000"></label>
+<button type="submit">Create assessment</button></form>
+{% endblock %}

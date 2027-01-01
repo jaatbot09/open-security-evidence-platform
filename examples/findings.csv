@@ -1,0 +1,2 @@
+title,severity,confidence,asset_url,rule_id,description
+"Example CSV finding (demo data)",low,medium,http://127.0.0.1:8000/,demo-csv,Demonstration fixture

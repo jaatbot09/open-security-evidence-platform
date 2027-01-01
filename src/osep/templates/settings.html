@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<h1>Settings</h1>
+<dl>
+<dt>Product name (configurable)</dt><dd>{{ product_name }}</dd>
+<dt>Bind</dt><dd>{{ settings.host }}:{{ settings.port }} (loopback by default)</dd>
+<dt>Data directory</dt><dd>{{ settings.data_dir }}</dd>
+<dt>AI provider</dt><dd>{{ ai_provider }} — disabled by default; cloud only with explicit configuration</dd>
+<dt>AI model</dt><dd>{{ settings.ai_model or "not set" }}</dd>
+<dt>Import limits</dt><dd>{{ settings.max_import_bytes }} bytes, {{ settings.max_import_records }} records,
+nesting depth {{ settings.max_nesting_depth }}</dd>
+<dt>External scanner execution</dt><dd>Disabled in V1 (ZAP/Nuclei report import only; no Docker isolation available)</dd>
+</dl>
+<p>Change settings via environment variables documented in docs/CONFIGURATION.md, then restart.</p>
+{% endblock %}

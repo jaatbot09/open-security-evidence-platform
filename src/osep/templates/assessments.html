@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h1>Assessments</h1>
+{% if assessments %}<table><tr><th>Name</th><th>Status</th><th>Created</th></tr>
+{% for a in assessments %}<tr><td><a href="/assessments/{{ a.id }}">{{ a.name }}</a></td>
+<td>{{ a.status }}</td><td>{{ a.created_at }}</td></tr>{% endfor %}</table>
+{% else %}<p>No assessments yet.</p>{% endif %}
+<p><a href="/assessments/new">New assessment</a></p>
+{% endblock %}

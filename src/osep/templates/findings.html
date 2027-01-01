@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h1>Findings</h1>
+{% if findings %}<table><tr><th>Title</th><th>Severity</th><th>Confidence</th><th>State</th><th>Assessment</th></tr>
+{% for f in findings %}<tr><td><a href="/findings/{{ f.id }}">{{ f.title }}</a></td>
+<td>{{ f.severity }}</td><td>{{ f.confidence }}</td><td>{{ f.state }}</td>
+<td><a href="/assessments/{{ f.assessment_id }}">{{ f.assessment_id }}</a></td></tr>{% endfor %}</table>
+{% else %}<p>No findings yet.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<h1>Dashboard</h1>
+<section class="cards" aria-label="Counts">
+<div class="card"><strong>{{ counts.assessments }}</strong><span>Assessments</span></div>
+<div class="card"><strong>{{ counts.findings }}</strong><span>Findings</span></div>
+<div class="card"><strong>{{ counts.confirmed }}</strong><span>Confirmed</span></div>
+<div class="card"><strong>{{ counts.unverified }}</strong><span>Unverified</span></div>
+<div class="card"><strong>{{ counts.pending_approvals }}</strong><span>Pending approvals</span></div>
+<div class="card"><strong>{{ counts.imports }}</strong><span>Imports</span></div>
+</section>
+<h2>Recent assessments</h2>
+{% if assessments %}<ul>{% for a in assessments %}
+<li><a href="/assessments/{{ a.id }}">{{ a.name }}</a> — {{ a.status }}</li>{% endfor %}</ul>
+{% else %}<p>No assessments yet. <a href="/assessments/new">Create your first authorised assessment</a>.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block content %}
+<h1>Approval queue</h1>
+{% if approvals %}<table><tr><th>Kind</th><th>Subject</th><th>Status</th><th>Requested by</th><th>Decision</th></tr>
+{% for ap in approvals %}<tr><td>{{ ap.kind }}</td><td>{{ ap.subject }}</td><td>{{ ap.status }}</td>
+<td>{{ ap.requested_by }}</td><td>
+{% if ap.status == "pending" %}
+<form method="post" action="/approvals/{{ ap.id }}/decide">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<button name="approve" value="1" type="submit">Approve</button>
+<button name="approve" value="0" type="submit">Deny</button></form>
+{% else %}{{ ap.decided_by }}{% endif %}</td></tr>{% endfor %}</table>
+{% else %}<p>No approvals.</p>{% endif %}
+<h2>Operations</h2>
+{% if operations %}<table><tr><th>Check</th><th>URL</th><th>Decision</th><th>Status</th><th>Action</th></tr>
+{% for op in operations %}<tr><td>{{ op.check_id }}</td><td>{{ op.url }}</td><td>{{ op.decision }}</td>
+<td>{{ op.status }}</td><td>
+{% if op.status == "pending_approval" %}
+<form method="post" action="/operations/{{ op.id }}/execute">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<button type="submit">Execute if approved</button></form>{% endif %}</td></tr>{% endfor %}</table>
+{% else %}<p>No operations planned.</p>{% endif %}
+{% endblock %}
